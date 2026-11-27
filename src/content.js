@@ -56,6 +56,7 @@ export const I18N = {
       p1_d: 'Platform retail dan e-commerce: operasional teknis, monitoring rilis, serta koordinasi lintas tim selama transisi V3 ke V4.',
       p2_d: 'Sistem POS dan operasional gerai: dukungan harian, troubleshooting, eskalasi insiden, dan analisis log.',
       p3_d: 'Kumpulan eksperimen kode, utilitas kecil, dan proyek sampingan yang saya kerjakan di luar jam kerja.',
+      p4_d: 'Management task, Troubleshooting, dan Project Management.',
       p3_link: 'Lihat GitHub', proj_pro: 'Proyek profesional',
       edu_label: 'Edukasi', edu_title: 'Latar belakang pendidikan.',
       edu1_note: 'Sekolah menengah atas.',

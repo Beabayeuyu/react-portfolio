@@ -6,32 +6,41 @@ import { Icon } from './Icons.jsx'
 const PROJECTS = [
   {
     id: 'alfamind',
-    mark: 'A3',
+    mark: 'Alfamind',
     kind: 'Retail / POS',
     title: 'Alfamind V3 & V4',
     desc: 'p1_d',
-    tags: ['POS', 'E-Commerce', 'Operations'],
+    tags: ['Mobile Apps', 'Portal','E-Commerce', 'Operations'],
     cover: { '--c1': 'rgba(45,226,242,.3)', '--c2': 'rgba(124,92,255,.3)' },
   },
   {
     id: 'mind-stores',
-    mark: 'MS',
+    mark: 'Mindstore',
     kind: 'Retail / Support',
     title: 'Mind Stores',
     desc: 'p2_d',
-    tags: ['POS', 'Troubleshooting', 'Ops'],
+    tags: ['Mobile Apps', 'Portal', 'Troubleshooting', 'Ops'],
+    cover: { '--c1': 'rgba(124,92,255,.32)', '--c2': 'rgba(45,226,242,.26)' },
+  },
+  {
+    id: 'Neosoft-POS',
+    mark: 'Neosoft',
+    kind: 'Retail / Support',
+    title: 'Neosoft POS',
+    desc: 'p4_d',
+    tags: ['POS', 'Troubleshooting', 'Ops', 'Project Management'],
     cover: { '--c1': 'rgba(124,92,255,.32)', '--c2': 'rgba(45,226,242,.26)' },
   },
   {
     id: 'github',
-    mark: 'GH',
+    mark: 'Github',
     kind: 'Code',
     title: 'GitHub — Anonym2309',
     desc: 'p3_d',
     tags: ['Node.js', 'JavaScript', 'Open Source'],
     cover: { '--c1': 'rgba(52,211,153,.24)', '--c2': 'rgba(45,226,242,.28)' },
     link: GITHUB_URL,
-  },
+  }
 ]
 
 function ProjectCard({ project, delay }) {
