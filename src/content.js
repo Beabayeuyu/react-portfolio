@@ -32,7 +32,7 @@ export const I18N = {
       exp_sub: 'Enam belas tahun belajar dari lapangan: menangani insiden, menjaga layanan, lalu mengatur ritme tim.',
       badge_now: 'Sekarang',
       e1_date: 'Nov 2023 — Sekarang', e1_role: 'Technical Operation',
-      e1_b1: 'Menjaga ketersediaan sistem POS di seluruh gerai, termasuk monitoring, troubleshooting, dan eskalasi insiden.',
+      e1_b1: 'Menjaga ketersediaan sistem Pada Mobile Apps maupun User portal, termasuk monitoring, troubleshooting, dan eskalasi insiden.',
       e1_b2: 'Berkoordinasi dengan tim produk, vendor, dan tim lapangan agar operasional harian berjalan tanpa gangguan.',
       e1_b3: 'Menganalisis log dan akar masalah untuk mempercepat penyelesaian gangguan yang berulang.',
       e2_date: 'Agu 2021 — Okt 2023', e2_role: 'Project Manager / Scrum Master',
