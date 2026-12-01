@@ -56,7 +56,7 @@ export default function Hero() {
   const typed = useTypedRoles(roles)
 
   return (
-    <section className="hero" id="home">
+    <section className="hero" id="home" aria-labelledby="hero-title">
       <div className="hero-grid">
         <div className="hero-copy">
           <span className="pill reveal">
@@ -64,15 +64,16 @@ export default function Hero() {
             <span>{t('hero_status')}</span>
           </span>
 
-          <h1 className="reveal" style={{ '--d': '60ms' }}>
+          <h1 className="reveal" id="hero-title" style={{ '--d': '60ms' }}>
             <span className="hero-greet">{t('hero_greet')}</span>
             <span className="grad">M. Bayu Adi Putra</span>
           </h1>
 
           <p className="typed-line reveal" style={{ '--d': '110ms' }}>
             <span className="typed-prefix" aria-hidden="true">&gt;</span>
-            <span className="typed">{typed}</span>
+            <span className="typed" aria-hidden="true">{typed}</span>
             <span className="caret" aria-hidden="true" />
+            <span className="sr-only">{roles.join(', ')}</span>
           </p>
 
           <p className="hero-desc reveal" style={{ '--d': '160ms' }}>
@@ -106,7 +107,7 @@ export default function Hero() {
                 alt={t('photo_alt')}
                 width="494"
                 height="640"
-                fetchPriority="high"
+                fetchpriority="high"
                 decoding="async"
               />
               <span className="scan" aria-hidden="true" />
@@ -114,17 +115,17 @@ export default function Hero() {
           </div>
           <span className="chip-float a">
             <Icon name="pin" size={13} />
-            Depok, ID
+            {t('hero_loc_chip')}
           </span>
           <span className="chip-float b">
             <span className="dot-live" />
-            16+ yrs
+            {t('hero_years_chip')}
           </span>
         </div>
       </div>
 
-      <a className="scroll-cue" href="#about" aria-label="Gulir ke bagian tentang">
-        <span />scroll
+      <a className="scroll-cue" href="#about" aria-label={t('hero_scroll')}>
+        <span aria-hidden="true" />scroll
       </a>
     </section>
   )

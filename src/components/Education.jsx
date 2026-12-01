@@ -5,14 +5,14 @@ export default function Education() {
   const { t } = useLanguage()
 
   return (
-    <section id="education">
+    <section id="education" aria-labelledby="education-title">
       <div className="wrap">
         <div className="sec-head reveal">
           <span className="sec-label">
-            <b>05</b>
+            <b aria-hidden="true">05</b>
             <span>{t('edu_label')}</span>
           </span>
-          <h2 className="sec-title">{t('edu_title')}</h2>
+          <h2 className="sec-title" id="education-title">{t('edu_title')}</h2>
         </div>
 
         <div className="edu-grid">
@@ -20,7 +20,7 @@ export default function Education() {
             <span className="edu-ico"><Icon name="grad" size={20} /></span>
             <div>
               <h3>Al-Hasra Senior High School</h3>
-              <p className="edu-meta">2004 · Depok, Jawa Barat</p>
+              <p className="edu-meta">{t('edu1_meta')}</p>
               <p className="edu-note">{t('edu1_note')}</p>
             </div>
           </article>

@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { useLanguage } from '../LanguageContext.jsx'
-import { EMAIL, GITHUB_URL, PHONE, PHONE_ALT, WHATSAPP_URL } from '../site.js'
+import { EMAIL, GITHUB_HANDLE, GITHUB_URL, PHONE, PHONE_ALT, PHONE_TEL, WHATSAPP_URL } from '../site.js'
 import { Icon } from './Icons.jsx'
 
 function legacyCopy() {
@@ -61,14 +61,14 @@ export default function Contact() {
   }
 
   return (
-    <section id="contact">
+    <section id="contact" aria-labelledby="contact-title">
       <div className="wrap">
         <div className="sec-head reveal">
           <span className="sec-label">
-            <b>06</b>
+            <b aria-hidden="true">06</b>
             <span>{t('contact_label')}</span>
           </span>
-          <h2 className="sec-title">{t('contact_title')}</h2>
+          <h2 className="sec-title" id="contact-title">{t('contact_title')}</h2>
           <p className="sec-sub">{t('contact_sub')}</p>
         </div>
 
@@ -96,7 +96,7 @@ export default function Contact() {
                   <Icon name="mail" />
                   <span>{t('contact_cta')}</span>
                 </a>
-                <a className="btn btn-ghost" href={WHATSAPP_URL} target="_blank" rel="noopener">
+                <a className="btn btn-ghost" href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer">
                   <Icon name="wa" />
                   <span>WhatsApp</span>
                 </a>
@@ -113,7 +113,7 @@ export default function Contact() {
               </span>
             </a>
 
-            <a className="c-item" href={WHATSAPP_URL} target="_blank" rel="noopener">
+            <a className="c-item" href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer">
               <span className="c-ico"><Icon name="wa" size={16} /></span>
               <span>
                 <span className="k">WhatsApp</span>
@@ -121,7 +121,7 @@ export default function Contact() {
               </span>
             </a>
 
-            <a className="c-item" href="tel:+6289614644904">
+            <a className="c-item" href={`tel:${PHONE_TEL}`}>
               <span className="c-ico"><Icon name="phone" size={16} /></span>
               <span>
                 <span className="k">{t('c_phone')}</span>
@@ -137,11 +137,11 @@ export default function Contact() {
               </span>
             </div>
 
-            <a className="c-item" href={GITHUB_URL} target="_blank" rel="noopener">
+            <a className="c-item" href={GITHUB_URL} target="_blank" rel="noopener noreferrer">
               <span className="c-ico"><Icon name="github" size={16} /></span>
               <span>
                 <span className="k">GitHub</span>
-                <span className="v">github.com/Anonym2309</span>
+                <span className="v">github.com/{GITHUB_HANDLE}</span>
               </span>
             </a>
           </div>

@@ -89,14 +89,14 @@ export default function Experience() {
   const { t } = useLanguage()
 
   return (
-    <section id="experience">
+    <section id="experience" aria-labelledby="experience-title">
       <div className="wrap">
         <div className="sec-head reveal">
           <span className="sec-label">
-            <b>03</b>
+            <b aria-hidden="true">03</b>
             <span>{t('exp_label')}</span>
           </span>
-          <h2 className="sec-title">{t('exp_title')}</h2>
+          <h2 className="sec-title" id="experience-title">{t('exp_title')}</h2>
           <p className="sec-sub">{t('exp_sub')}</p>
         </div>
 

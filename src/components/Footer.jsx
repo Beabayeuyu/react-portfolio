@@ -11,7 +11,7 @@ export default function Footer() {
         <p className="mono" style={{ margin: 0 }}>© {year} M. Bayu Adi Putra</p>
         <p className="mono" style={{ margin: 0 }}>{t('footer_note')}</p>
         <div className="footer-links">
-          <a href={GITHUB_URL} target="_blank" rel="noopener">GitHub</a>
+          <a href={GITHUB_URL} target="_blank" rel="noopener noreferrer">GitHub</a>
           <a href={`mailto:${EMAIL}`}>Email</a>
           <a href="#home">{t('footer_top')}</a>
         </div>

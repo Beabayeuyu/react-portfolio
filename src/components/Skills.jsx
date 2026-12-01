@@ -33,12 +33,8 @@ const CATEGORIES = [
   },
 ]
 
-const STACK = [
-  'Linux', 'Windows', 'macOS', 'Kubernetes', 'Kibana',
-  'Node.js', 'JavaScript', 'HTML', 'CSS', 'SQL Server',
-  'MySQL', 'PostgreSQL', 'Oracle', 'Postman', 'POS',
-  'E-Commerce', 'CMS Portal', 'Scrum',
-]
+/** Derived from the categories above so the marquee can never drift out of sync. */
+const STACK = [...new Set(CATEGORIES.flatMap((category) => category.tags))]
 
 function SkillCard({ item, delay }) {
   const { t } = useLanguage()
@@ -61,14 +57,14 @@ export default function Skills() {
   const { t } = useLanguage()
 
   return (
-    <section id="skills">
+    <section id="skills" aria-labelledby="skills-title">
       <div className="wrap">
         <div className="sec-head reveal">
           <span className="sec-label">
-            <b>02</b>
+            <b aria-hidden="true">02</b>
             <span>{t('skills_label')}</span>
           </span>
-          <h2 className="sec-title">{t('skills_title')}</h2>
+          <h2 className="sec-title" id="skills-title">{t('skills_title')}</h2>
           <p className="sec-sub">{t('skills_sub')}</p>
         </div>
 

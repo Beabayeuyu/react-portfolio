@@ -1,6 +1,6 @@
 import { useLanguage } from '../LanguageContext.jsx'
 import { useTilt } from '../hooks/useTilt.js'
-import { GITHUB_URL } from '../site.js'
+import { GITHUB_HANDLE, GITHUB_URL } from '../site.js'
 import { Icon } from './Icons.jsx'
 
 const PROJECTS = [
@@ -35,7 +35,7 @@ const PROJECTS = [
     id: 'github',
     mark: 'Github',
     kind: 'Code',
-    title: 'GitHub — Anonym2309',
+    title: `GitHub — ${GITHUB_HANDLE}`,
     desc: 'p3_d',
     tags: ['Node.js', 'JavaScript', 'Open Source'],
     cover: { '--c1': 'rgba(52,211,153,.24)', '--c2': 'rgba(45,226,242,.28)' },
@@ -63,7 +63,7 @@ function ProjectCard({ project, delay }) {
         </div>
 
         {project.link ? (
-          <a className="proj-link" href={project.link} target="_blank" rel="noopener">
+          <a className="proj-link" href={project.link} target="_blank" rel="noopener noreferrer">
             <span>{t('p3_link')}</span>
             <Icon name="ext" size={14} />
           </a>
@@ -79,14 +79,14 @@ export default function Projects() {
   const { t } = useLanguage()
 
   return (
-    <section id="projects">
+    <section id="projects" aria-labelledby="projects-title">
       <div className="wrap">
         <div className="sec-head reveal">
           <span className="sec-label">
-            <b>04</b>
+            <b aria-hidden="true">04</b>
             <span>{t('proj_label')}</span>
           </span>
-          <h2 className="sec-title">{t('proj_title')}</h2>
+          <h2 className="sec-title" id="projects-title">{t('proj_title')}</h2>
           <p className="sec-sub">{t('proj_sub')}</p>
         </div>
 

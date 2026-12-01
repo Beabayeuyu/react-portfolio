@@ -4,16 +4,30 @@ import { I18N } from './content.js'
 const STORAGE_KEY = 'bayu-lang'
 const LanguageContext = createContext(null)
 
+/** Meta tags that must follow the active language. */
+function setMeta(attr, key, value) {
+  if (!value) return
+  const el = document.head.querySelector(`meta[${attr}="${key}"]`)
+  if (el) el.setAttribute('content', value)
+}
+
+function detectInitialLang() {
+  try {
+    const saved = localStorage.getItem(STORAGE_KEY)
+    if (saved === 'id' || saved === 'en') return saved
+  } catch {
+    /* storage can be blocked */
+  }
+
+  if (typeof navigator !== 'undefined' && navigator.language) {
+    return navigator.language.toLowerCase().startsWith('en') ? 'en' : 'id'
+  }
+
+  return 'id'
+}
+
 export function LanguageProvider({ children }) {
-  const [lang, setLangState] = useState(() => {
-    try {
-      const saved = localStorage.getItem(STORAGE_KEY)
-      if (saved === 'id' || saved === 'en') return saved
-    } catch {
-      /* storage can be blocked */
-    }
-    return 'id'
-  })
+  const [lang, setLangState] = useState(detectInitialLang)
 
   const dict = I18N[lang] || I18N.id
 
@@ -21,21 +35,36 @@ export function LanguageProvider({ children }) {
     if (I18N[next]) setLangState(next)
   }, [])
 
-  const t = useCallback((key) => {
-    const value = dict[key]
-    return value === undefined ? key : value
-  }, [dict])
+  const t = useCallback(
+    (key) => {
+      const value = dict[key]
+      if (value !== undefined) return value
+
+      if (import.meta.env.DEV) {
+        console.warn(`[i18n] Missing translation "${key}" for locale "${lang}"`)
+      }
+      return key
+    },
+    [dict, lang],
+  )
 
   useEffect(() => {
-    document.documentElement.lang = lang
-    document.documentElement.setAttribute('data-lang', lang)
+    const root = document.documentElement
+    root.lang = lang
+    root.setAttribute('data-lang', lang)
+
     try {
       localStorage.setItem(STORAGE_KEY, lang)
     } catch {
       /* storage can be blocked */
     }
-    const meta = document.querySelector('meta[name="description"]')
-    if (meta && dict.meta_desc) meta.setAttribute('content', dict.meta_desc)
+
+    if (dict.meta_title) document.title = dict.meta_title
+
+    setMeta('name', 'description', dict.meta_desc)
+    setMeta('property', 'og:title', dict.meta_title)
+    setMeta('property', 'og:description', dict.meta_desc)
+    setMeta('property', 'og:locale', lang === 'id' ? 'id_ID' : 'en_US')
   }, [lang, dict])
 
   const value = useMemo(

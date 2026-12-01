@@ -18,7 +18,12 @@ export function useReveal() {
           observer.unobserve(entry.target)
         })
       },
-      { threshold: 0.1, rootMargin: '0px 0px -6% 0px' },
+      /*
+       * threshold 0 = reveal as soon as a single pixel is visible.
+       * A ratio-based threshold would never be reached by elements taller
+       * than the viewport (long timeline on small screens).
+       */
+      { threshold: 0, rootMargin: '0px 0px -8% 0px' },
     )
 
     els.forEach((el) => observer.observe(el))

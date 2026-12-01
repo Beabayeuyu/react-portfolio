@@ -5,14 +5,14 @@ export default function About() {
   const { t } = useLanguage()
 
   return (
-    <section id="about">
+    <section id="about" aria-labelledby="about-title">
       <div className="wrap">
         <div className="sec-head reveal">
           <span className="sec-label">
-            <b>01</b>
+            <b aria-hidden="true">01</b>
             <span>{t('about_label')}</span>
           </span>
-          <h2 className="sec-title">{t('about_title')}</h2>
+          <h2 className="sec-title" id="about-title">{t('about_title')}</h2>
         </div>
 
         <div className="about-grid">
@@ -29,7 +29,7 @@ export default function About() {
             </div>
           </div>
 
-          <aside className="profile-card card reveal" style={{ '--d': '120ms' }} aria-label="Ringkasan profil">
+          <aside className="profile-card card reveal" style={{ '--d': '120ms' }} aria-label={t('profile_aria')}>
             <div className="profile-head">
               <span className="profile-avatar">
                 <img src={PHOTO_URL} alt="" width="44" height="44" loading="lazy" />
