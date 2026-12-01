@@ -70,7 +70,7 @@ Edit `GITHUB_HANDLE` in `src/site.js`. The link and the visible `github.com/<han
 `https://<user>.github.io/react-portfolio/`.
 
 > If you deploy to a custom domain, update the `canonical`, `og:url` and
-> `og:image` URLs in `index.html` (they are hard-coded to the GitHub Pages URL).
+> `og:image` URLs in `index.html` (they are hard-coded to the Vercel URL).
 
 ## Accessibility & performance notes
 
