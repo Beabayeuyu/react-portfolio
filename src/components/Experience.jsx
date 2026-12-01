@@ -9,7 +9,7 @@ const JOBS = [
     current: true,
     date: 'e1_date',
     role: 'e1_role',
-    bullets: ['e1_b1', 'e1_b2', 'e1_b3'],
+    bullets: ['e1_b1', 'e1_b2', 'e1_b3', 'e1_b4'],
   },
   {
     id: 'e2',
